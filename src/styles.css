@@ -1,0 +1,112 @@
+@import "@fontsource/schibsted-grotesk/latin-500.css";
+@import "@fontsource/schibsted-grotesk/latin-600.css";
+@import "@fontsource/schibsted-grotesk/latin-700.css";
+@import "@fontsource/reddit-sans/latin-400.css";
+@import "@fontsource/reddit-sans/latin-500.css";
+@import "@fontsource/reddit-sans/latin-600.css";
+@import "@fontsource/reddit-sans/latin-700.css";
+@import "@fontsource/source-code-pro/latin-400.css";
+@import "@fontsource/source-code-pro/latin-500.css";
+
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Schibsted Grotesk", sans-serif;
+  --font-body: "Reddit Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --color-light-background: #f5f6fa;
+  --color-light-on-background: #1a1b23;
+  --color-light-surface: #f5f6fa;
+  --color-light-on-surface: #1a1b23;
+  --color-light-on-surface-variant: #434655;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f0f1f7;
+  --color-light-primary: #0037b0;
+  --color-light-on-primary: #ffffff;
+  --color-light-secondary-container: #dce1ff;
+  --color-light-on-secondary-container: #1d2c63;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-outline-variant: #c4c5d7;
+
+  /* Typography scale (`text-display-lg`, `text-body-sm`, etc.) — keep in sync with cn.ts */
+  --text-display-lg: /* e.g., 3.5rem */;
+  --text-display-lg-mobile: /* e.g., 2.25rem */;
+  --text-headline-lg: /* ... */;
+  --text-headline-md: /* ... */;
+  --text-headline-sm: /* ... */;
+  --text-title-md: /* ... */;
+  --text-title-sm: /* ... */;
+  --text-body-lg: /* ... */;
+  --text-body-md: /* ... */;
+  --text-body-sm: /* ... */;
+  --text-label-lg: /* ... */;
+  --text-label-md: /* ... */;
+  --text-label-sm: /* ... */;
+  --text-mono-sm: /* ... */;
+
+  /* Spacing scale (`p-gutter-sm`, `gap-section`, etc.) — keep in sync with cn.ts */
+  --spacing-gutter-xs: /* ... */;
+  --spacing-gutter-sm: /* ... */;
+  --spacing-gutter-md: /* ... */;
+  --spacing-gutter-lg: /* ... */;
+  --spacing-gutter-xl: /* ... */;
+  --spacing-section: /* ... */;
+  --spacing-page-margin: /* ... */;
+}
+
+@theme inline {
+  /* Map shadcn semantic variables to Tailwind color utilities */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+}
+
+:root {
+  --background: 228 33.3% 97.1%; /* light-background #F5F6FA */
+  --foreground: 233.3 14.8% 12%; /* light-on-background #1A1B23 */
+  --card: 0 0% 100%; /* light-surface-container-lowest #FFFFFF */
+  --card-foreground: 233.3 14.8% 12%; /* light-on-surface #1A1B23 */
+  --popover: 0 0% 100%; /* light-surface-container-lowest #FFFFFF */
+  --popover-foreground: 233.3 14.8% 12%; /* light-on-surface #1A1B23 */
+  --primary: 221.3 100% 34.5%; /* light-primary #0037B0 */
+  --primary-foreground: 0 0% 100%; /* light-on-primary #FFFFFF */
+  --secondary: 231.4 100% 93.1%; /* light-secondary-container #DCE1FF */
+  --secondary-foreground: 227.1 54.7% 25.1%; /* light-on-secondary-container #1D2C63 */
+  --muted: 231.4 30.4% 95.5%; /* light-surface-container-low #F0F1F7 */
+  --muted-foreground: 230 11.8% 29.8%; /* light-on-surface-variant #434655 */
+  --accent: 231.4 30.4% 95.5%; /* light-surface-container-low #F0F1F7 */
+  --accent-foreground: 233.3 14.8% 12%; /* light-on-surface #1A1B23 */
+  --destructive: 0 75.5% 41.6%; /* light-error #BA1A1A */
+  --destructive-foreground: 0 0% 100%; /* light-on-error #FFFFFF */
+  --border: 236.8 19.2% 80.6%; /* light-outline-variant #C4C5D7 */
+  --input: 236.8 19.2% 80.6%; /* light-outline-variant #C4C5D7 */
+  --ring: 221.3 100% 34.5%; /* light-primary #0037B0 */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-light-surface font-body text-light-on-surface antialiased;
+  }
+}
