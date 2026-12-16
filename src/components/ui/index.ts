@@ -6,7 +6,6 @@ import DropdownMenu from "./DropdownMenu";
 import Input from "./Input";
 import Separator from "./Separator";
 import Skeleton from "./Skeleton";
-import Sheet from "./Sheet";
 
 export {
   Avatar,
@@ -17,5 +16,4 @@ export {
   Input,
   Separator,
   Skeleton,
-  Sheet,
 };
