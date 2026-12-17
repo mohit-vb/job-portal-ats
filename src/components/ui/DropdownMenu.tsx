@@ -6,7 +6,7 @@ import { cn } from "../../lib/utils";
 const DropdownMenu = DropdownMenuPrimitive.Root;
 const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
 
-export default function DropdownMenuContent({
+function DropdownMenuContent({
   className,
   sideOffset = 6,
   ...props
@@ -66,6 +66,7 @@ function DropdownMenuSeparator({
 
 export {
   DropdownMenu,
+  DropdownMenuContent,
   DropdownMenuTrigger,
   DropdownMenuItem,
   DropdownMenuLabel,
