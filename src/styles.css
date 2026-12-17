@@ -1,105 +1,303 @@
+/* =========================================================
+   1. FONTS
+   Self-hosted using @fontsource
+   ========================================================= */
+
 @import "@fontsource/schibsted-grotesk/latin-500.css";
 @import "@fontsource/schibsted-grotesk/latin-600.css";
 @import "@fontsource/schibsted-grotesk/latin-700.css";
+
 @import "@fontsource/reddit-sans/latin-400.css";
 @import "@fontsource/reddit-sans/latin-500.css";
 @import "@fontsource/reddit-sans/latin-600.css";
 @import "@fontsource/reddit-sans/latin-700.css";
+
 @import "@fontsource/source-code-pro/latin-400.css";
 @import "@fontsource/source-code-pro/latin-500.css";
 
+/* =========================================================
+   2. TAILWIND CSS V4
+   ========================================================= */
+
 @import "tailwindcss";
 
+/* =========================================================
+   3. STITCH DESIGN TOKENS
+   Migrated from Claude's original Tailwind v3 config
+   Light theme only
+   ========================================================= */
+
 @theme {
+  /* -------------------------------------------------------
+     Font families
+     ------------------------------------------------------- */
+
   --font-display: "Schibsted Grotesk", sans-serif;
+  --font-headline: "Schibsted Grotesk", sans-serif;
+  --font-title: "Reddit Sans", sans-serif;
   --font-body: "Reddit Sans", sans-serif;
+  --font-label: "Reddit Sans", sans-serif;
   --font-mono: "Source Code Pro", monospace;
+
+  /* -------------------------------------------------------
+     Typography scale
+     ------------------------------------------------------- */
+
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 44px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.15px;
+  --text-headline-md--font-weight: 600;
+
+  --text-headline-sm: 18px;
+  --text-headline-sm--line-height: 24px;
+  --text-headline-sm--letter-spacing: 0px;
+  --text-headline-sm--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-title-sm: 14px;
+  --text-title-sm--line-height: 20px;
+  --text-title-sm--letter-spacing: 0px;
+  --text-title-sm--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-label-sm--font-weight: 600;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0px;
+  --text-mono-sm--font-weight: 500;
+
+  /* -------------------------------------------------------
+     Spacing scale
+     ------------------------------------------------------- */
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 24px;
+
+  /* -------------------------------------------------------
+     Stitch semantic colors
+     ------------------------------------------------------- */
+
+  --color-success: #15803d;
+  --color-on-success: #ffffff;
+  --color-success-container: #dcfce7;
+  --color-on-success-container: #14532d;
+
+  --color-warning: #b45309;
+  --color-on-warning: #ffffff;
+  --color-warning-container: #fef3c7;
+  --color-on-warning-container: #78350f;
+
+  --color-info: #0369a1;
+  --color-on-info: #ffffff;
+  --color-info-container: #e0f2fe;
+  --color-on-info-container: #0c4a6e;
+
+  /* -------------------------------------------------------
+     Stitch light color palette
+     ------------------------------------------------------- */
+
+  --color-light-primary: #0037b0;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #1d4ed8;
+  --color-light-on-primary-container: #ffffff;
+
+  --color-light-secondary: #4d5b94;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #dce1ff;
+  --color-light-on-secondary-container: #1d2c63;
+
+  --color-light-tertiary: #7f2500;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #ffdbcf;
+  --color-light-on-tertiary-container: #5c1900;
+
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
 
   --color-light-background: #f5f6fa;
   --color-light-on-background: #1a1b23;
+
   --color-light-surface: #f5f6fa;
-  --color-light-on-surface: #1a1b23;
-  --color-light-on-surface-variant: #434655;
+  --color-light-surface-dim: #d9d9e5;
+  --color-light-surface-bright: #ffffff;
+
   --color-light-surface-container-lowest: #ffffff;
   --color-light-surface-container-low: #f0f1f7;
-  --color-light-primary: #0037b0;
-  --color-light-on-primary: #ffffff;
-  --color-light-secondary-container: #dce1ff;
-  --color-light-on-secondary-container: #1d2c63;
-  --color-light-error: #ba1a1a;
-  --color-light-on-error: #ffffff;
+  --color-light-surface-container: #e8e9f2;
+  --color-light-surface-container-high: #e0e1ec;
+  --color-light-surface-container-highest: #d6d8e5;
+
+  --color-light-on-surface: #1a1b23;
+  --color-light-surface-variant: #e0e1f4;
+  --color-light-on-surface-variant: #434655;
+
+  --color-light-outline: #747686;
   --color-light-outline-variant: #c4c5d7;
 
-  /* Typography scale (`text-display-lg`, `text-body-sm`, etc.) — keep in sync with cn.ts */
-  --text-display-lg: /* e.g., 3.5rem */;
-  --text-display-lg-mobile: /* e.g., 2.25rem */;
-  --text-headline-lg: /* ... */;
-  --text-headline-md: /* ... */;
-  --text-headline-sm: /* ... */;
-  --text-title-md: /* ... */;
-  --text-title-sm: /* ... */;
-  --text-body-lg: /* ... */;
-  --text-body-md: /* ... */;
-  --text-body-sm: /* ... */;
-  --text-label-lg: /* ... */;
-  --text-label-md: /* ... */;
-  --text-label-sm: /* ... */;
-  --text-mono-sm: /* ... */;
+  --color-light-inverse-surface: #2e3039;
+  --color-light-inverse-on-surface: #f0f0fb;
+  --color-light-inverse-primary: #b7c4ff;
 
-  /* Spacing scale (`p-gutter-sm`, `gap-section`, etc.) — keep in sync with cn.ts */
-  --spacing-gutter-xs: /* ... */;
-  --spacing-gutter-sm: /* ... */;
-  --spacing-gutter-md: /* ... */;
-  --spacing-gutter-lg: /* ... */;
-  --spacing-gutter-xl: /* ... */;
-  --spacing-section: /* ... */;
-  --spacing-page-margin: /* ... */;
+  /* -------------------------------------------------------
+     Border radius
+     ------------------------------------------------------- */
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* -------------------------------------------------------
+     Transition durations
+     ------------------------------------------------------- */
+
+  --transition-duration-state-change: 100ms;
+  --transition-duration-surface-enter: 200ms;
+  --transition-duration-surface-exit: 150ms;
+
+  /* -------------------------------------------------------
+     Transition delays
+     ------------------------------------------------------- */
+
+  --transition-delay-state-change: 0ms;
+  --transition-delay-surface-enter: 0ms;
+  --transition-delay-surface-exit: 0ms;
+
+  /* -------------------------------------------------------
+     Transition timing functions
+     ------------------------------------------------------- */
+
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
 }
 
+/* =========================================================
+   4. SHADCN SEMANTIC COLOR MAPPING
+   ========================================================= */
+
 @theme inline {
-  /* Map shadcn semantic variables to Tailwind color utilities */
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
+
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
+
   --color-popover: hsl(var(--popover));
   --color-popover-foreground: hsl(var(--popover-foreground));
+
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
+
   --color-secondary: hsl(var(--secondary));
   --color-secondary-foreground: hsl(var(--secondary-foreground));
+
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
+
   --color-accent: hsl(var(--accent));
   --color-accent-foreground: hsl(var(--accent-foreground));
+
   --color-destructive: hsl(var(--destructive));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
+
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
 }
 
+/* =========================================================
+   5. ROOT CSS VARIABLES
+   shadcn semantic variables mapped to Stitch colors
+   ========================================================= */
+
 :root {
-  --background: 228 33.3% 97.1%; /* light-background #F5F6FA */
-  --foreground: 233.3 14.8% 12%; /* light-on-background #1A1B23 */
-  --card: 0 0% 100%; /* light-surface-container-lowest #FFFFFF */
-  --card-foreground: 233.3 14.8% 12%; /* light-on-surface #1A1B23 */
-  --popover: 0 0% 100%; /* light-surface-container-lowest #FFFFFF */
-  --popover-foreground: 233.3 14.8% 12%; /* light-on-surface #1A1B23 */
-  --primary: 221.3 100% 34.5%; /* light-primary #0037B0 */
-  --primary-foreground: 0 0% 100%; /* light-on-primary #FFFFFF */
-  --secondary: 231.4 100% 93.1%; /* light-secondary-container #DCE1FF */
-  --secondary-foreground: 227.1 54.7% 25.1%; /* light-on-secondary-container #1D2C63 */
-  --muted: 231.4 30.4% 95.5%; /* light-surface-container-low #F0F1F7 */
-  --muted-foreground: 230 11.8% 29.8%; /* light-on-surface-variant #434655 */
-  --accent: 231.4 30.4% 95.5%; /* light-surface-container-low #F0F1F7 */
-  --accent-foreground: 233.3 14.8% 12%; /* light-on-surface #1A1B23 */
-  --destructive: 0 75.5% 41.6%; /* light-error #BA1A1A */
-  --destructive-foreground: 0 0% 100%; /* light-on-error #FFFFFF */
-  --border: 236.8 19.2% 80.6%; /* light-outline-variant #C4C5D7 */
-  --input: 236.8 19.2% 80.6%; /* light-outline-variant #C4C5D7 */
-  --ring: 221.3 100% 34.5%; /* light-primary #0037B0 */
+  --background: 228 33.3% 97.1%;
+  --foreground: 233.3 14.8% 12%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 233.3 14.8% 12%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 233.3 14.8% 12%;
+
+  --primary: 221.3 100% 34.5%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 231.4 100% 93.1%;
+  --secondary-foreground: 227.1 54.7% 25.1%;
+
+  --muted: 231.4 30.4% 95.5%;
+  --muted-foreground: 230 11.8% 29.8%;
+
+  --accent: 231.4 30.4% 95.5%;
+  --accent-foreground: 233.3 14.8% 12%;
+
+  --destructive: 0 75.5% 41.6%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 236.8 19.2% 80.6%;
+  --input: 236.8 19.2% 80.6%;
+  --ring: 221.3 100% 34.5%;
 }
+
+/* =========================================================
+   6. BASE STYLES
+   ========================================================= */
 
 @layer base {
   * {
@@ -108,5 +306,16 @@
 
   body {
     @apply bg-light-surface font-body text-light-on-surface antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
   }
 }
