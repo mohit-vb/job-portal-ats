@@ -1,6 +1,5 @@
 import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
 
-import { AuthPlaceholder } from "./features/auth/AuthPlaceholder";
 import { AuthPage } from "./features/auth/AuthPage";
 import { ScreenPlaceholder } from "./components/common";
 import RoleLayout from "./components/layout/RoleLayout";
